@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - TourNest</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+      /* Universal Box-Sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styles (matching index.html) */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* Header (Copied directly from index.html styles) */
+.header {
+    background: linear-gradient(135deg, #3264d8 0%, #b4c3e2 100%);
+    padding: 1rem 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    position: relative; 
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+.logo {
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+    text-decoration: none;
+    background: linear-gradient(45deg, #fbbf24, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+}
+
+.nav-links a:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-2px);
+}
+
+.nav-links a.active { /* Style for the current active page link */
+    background: rgba(255,255,255,0.2);
+    font-weight: 600;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn {
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-outline {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: #dee1e7;
+    transform: translateY(-2px);
+}
+
+
+
+/* Main Content Area (mimicking .features section from index.html) */
+.main-contact-content-wrapper {
+    padding: 6rem 0; /* Consistent with features padding */
+    background: #f8fafc; /* Light background from index.html features */
+}
+
+/* Section Title and Subtitle (Copied directly from index.html) */
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #1e293b;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #64748b;
+    margin-bottom: 4rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Contact Card (similar to .feature-card and .about-content-card) */
+.contact-card {
+    background: white;
+    padding: 3rem; /* Slightly more padding for a substantial look */
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    max-width: 900px; /* Adjust as needed */
+    margin: 0 auto;
+    display: grid; /* Use grid for form and info side-by-side */
+    grid-template-columns: 1fr 0.8fr; /* Form takes more space */
+    gap: 3rem; /* Space between form and info */
+}
+
+/* Contact Form Styling */
+.form-title, .info-title {
+    font-size: 1.8rem;
+    color: #3264d8; /* Primary blue from header */
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.95rem;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid #cbd5e1; /* Light gray border */
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #333;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #3b82f6; /* Blue on focus */
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); /* Light blue glow */
+}
+
+.form-group textarea {
+    resize: vertical; /* Allow vertical resizing */
+}
+
+.contact-submit-btn {
+    width: 100%; /* Make submit button full width */
+    margin-top: 1.5rem;
+}
+
+
+/* Contact Information Styling */
+.info-text {
+    font-size: 1rem;
+    color: #64748b;
+    margin-bottom: 1.5rem;
+}
+
+.contact-details-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 2rem;
+}
+
+.contact-details-list li {
+    display: flex;
+    align-items: flex-start; /* Align icon and text at the top */
+    margin-bottom: 1.2rem;
+    font-size: 1.05rem;
+    color: #333;
+}
+
+.contact-details-list li .icon {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+    color: #3b82f6; /* Accent color for icons */
+    line-height: 1; /* Align icon properly */
+    width: 24px; /* Fixed width for alignment */
+}
+
+.contact-details-list li strong {
+    color: #1e293b;
+    margin-right: 0.5rem;
+}
+
+.contact-details-list li a {
+    color: #3b82f6; /* Blue links */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-details-list li a:hover {
+    text-decoration: underline;
+    color: #1e3a8a; /* Darker blue on hover */
+}
+
+.map-container {
+    border-radius: 10px;
+    overflow: hidden; /* Hide iframe scrollbars/borders */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.map-container iframe {
+    display: block; /* Remove extra space below iframe */
+}
+
+
+/* Footer (Copied directly from index.html styles) */
+.footer {
+    background: #0f172a;
+    color: white;
+    padding: 3rem 0 1rem;
+}
+
+.footer-content { /* Reusing nav-container max-width and adding grid */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-col h4 {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    color: #fbbf24;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-col a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-col a:hover {
+    color: #fbbf24;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 1rem;
+    text-align: center;
+    color: rgba(255,255,255,0.6);
+}
+
+/* Responsive (Copied directly and adapted from index.html) */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; /* Or implement a hamburger menu for mobile */
+    }
+    
+    .nav-container {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 0 1rem;
+    }
+
+    .logo {
+        font-size: 1.8rem;
+    }
+
+    .auth-buttons {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.5rem;
+    }
+
+    .btn {
+        width: 100%; /* Make buttons full width on small screens */
+    }
+
+    .main-contact-content-wrapper {
+        padding: 4rem 0;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .contact-card {
+        grid-template-columns: 1fr; /* Stack form and info vertically */
+        padding: 2rem;
+        border-radius: 15px;
+        gap: 2rem;
+    }
+
+    .form-title, .info-title {
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+    }
+
+    .contact-submit-btn {
+        margin-top: 1rem;
+    }
+
+    .contact-details-list li {
+        font-size: 1rem;
+    }
+
+    .contact-details-list li .icon {
+        font-size: 1.3rem;
+        margin-right: 0.8rem;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr; /* Stack footer columns */
+        text-align: center;
+    }
+
+    .footer-col ul {
+        margin-top: 0.5rem;
+        margin-bottom: 1rem;
+    }
+}
+    </style>
+    </head>
+<body>
+
+    <header class="header">
+        <nav class="nav-container">
+          <a href="#" class="logo">tournest</a>
+         
+                <a href="index.php" class="btn">Home</a>
+                <a href="about.html" class="btn">About</a>
+                <a href="contact.html" class="btn">Contact</a>
+                <a href="discover.php" class="btn">Discover</a>
+                        
+          
+        </nav>
+    </header>
+    <main class="main-contact-content-wrapper">
+        <div class="container">
+            <h1 class="section-title">Get in Touch with TourNest</h1>
+            <p class="section-subtitle">We'd love to hear from you! Whether you have a question, feedback, or need assistance, our team is here to help.</p>
+    
+            <div class="contact-card">
+                <div class="contact-form-container">
+                    <h2 class="form-title">Send Us a Message</h2>
+                    <form action="process_contact.php" method="POST" class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="Question about features...">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="6" placeholder="Type your message here..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary contact-submit-btn">Send Message</button>
+                    </form>
+                </div>
+    
+                <div class="contact-info-container">
+                    <h2 class="info-title">Contact Information</h2>
+                    <p class="info-text">You can also reach us through the following channels:</p>
+                    <ul class="contact-details-list">
+                        <li>
+                            <span class="icon"><i class="fas fa-envelope"></i></span> 
+                            <strong>Email:</strong> <a href="mailto:support@tournest.com">support@tournest.com</a>
+                        </li>
+                        <li>
+                            <span class="icon"><i class="fas fa-phone"></i></span> 
+                            <strong>Phone:</strong> <a href="tel:+263771234567">+263 777 325 675</a>
+                        </li>
+                        <li>
+                            <span class="icon"><i class="fas fa-map-marker-alt"></i></span> 
+                            <strong>Address:</strong> 6th avenue and cnr jason Moyo,  Bulawayo City, Zimbabwe
+                        </li>
+                    </ul>
+                    <div class="map-container">
+                  
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15444.697072551608!2d28.590632349999998!3d-20.17042575!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1eb554e2fe6452e5%3A0x6b45a0d3126f30d0!2sBulawayo%2C%20Zimbabwe!5e0!3m2!1sen!2szw!4v1719927878601!5m2!1sen!2szw" 
+                        width="100%" 
+                        height="200" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="footer">
+        <div class="nav-container footer-content"> <div class="footer-col">
+                <h4>TourNest</h4>
+                <p>Your guide to unforgettable local discoveries.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="current-year"></span> TourNest. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

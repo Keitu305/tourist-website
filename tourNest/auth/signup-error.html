@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Signup Error - TourNest</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+        }
+
+        .error-wrapper {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 100%;
+            max-width: 450px;
+            animation: fadeInScale 0.6s ease-out forwards;
+        }
+
+        .error-wrapper h2 {
+            color: #dc3545; /* Error red color */
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .error-wrapper p {
+            font-size: 1.1em;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .error-details {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid #dc3545;
+            text-align: left;
+        }
+
+        .error-details ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .error-details li {
+            margin-bottom: 5px;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .btn-back {
+            background: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+            color: white;
+        }
+
+        .btn-login {
+            background: linear-gradient(to right, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Get error message from URL parameter */
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="error-wrapper">
+        <h2><i class="fas fa-times-circle" style="color: #dc3545;"></i> Registration Failed</h2>
+        <p>We encountered some issues with your registration.</p>
+        
+        <div class="error-details" id="error-details">
+            <div id="error-message">
+                <!-- Error message will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="btn-container">
+            <a href="signup.html" class="btn btn-back">Try Again</a>
+            <a href="loginform.php" class="btn btn-login">Login Instead</a>
+        </div>
+    </div>
+
+    <script>
+        // Get error message from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const errorMsg = urlParams.get('error');
+        const errorDetails = document.getElementById('error-details');
+        const errorMessage = document.getElementById('error-message');
+        
+        if (errorMsg) {
+            // Decode and display the error message
+            const decodedError = decodeURIComponent(errorMsg);
+            
+            // Check if it's multiple errors (contains <br> or is an array-like string)
+            if (decodedError.includes('|')) {
+                // Multiple errors separated by |
+                const errors = decodedError.split('|');
+                let errorList = '<ul>';
+                errors.forEach(error => {
+                    if (error.trim()) {
+                        errorList += `<li>${error.trim()}</li>`;
+                    }
+                });
+                errorList += '</ul>';
+                errorMessage.innerHTML = errorList;
+            } else {
+                
+                errorMessage.innerHTML = `<p>${decodedError}</p>`;
+            }
+        } else {
+       
+            errorMessage.innerHTML = '<p>An unexpected error occurred. Please try again.</p>';
+        }
+    </script>
+
+</body>
+</html>
